@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="别玺昊作品集：建筑改造、室内设计、庭院营造与人因室内环境研究。">
+<link rel="icon" href="data:,">
+<title>别玺昊 · 真实营造 — 作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f5f1ea; --paper:#faf8f3; --ink:#1e2220; --ink2:#4c514d; --muted:#7b7d76;
+  --bronze:#9a7b4f; --pine:#33463f; --line:#d8d0c2; --dark:#171b1a; --white:#fff;
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%;border:0;box-shadow:none;background:transparent}
+figure{border:0;box-shadow:none;background:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+::selection{background:var(--bronze);color:#fff}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+
+/* progress + header */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--bronze);z-index:120}
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .5s var(--ease),border-color .5s,backdrop-filter .5s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(245,241,234,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom-color:var(--line)}
+.nav{max-width:1560px;margin:0 auto;padding:0 var(--pad);height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;min-height:44px}
+.brand img{width:52px;height:auto}
+.brand .name{font-family:var(--serif);font-size:17px;letter-spacing:.18em;white-space:nowrap}
+.brand .name small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.34em;color:var(--muted);margin-top:1px}
+.navlinks{display:flex;gap:clamp(18px,3vw,42px)}
+.navlinks a{font-size:13px;letter-spacing:.22em;padding:10px 2px;position:relative;color:var(--ink2)}
+.navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:1px;background:var(--bronze);transition:right .45s var(--ease)}
+.navlinks a:hover::after,.navlinks a.active::after{right:0}
+.navlinks a.active{color:var(--ink)}
+#menuBtn{display:none;width:44px;height:44px;position:relative}
+#menuBtn span{position:absolute;left:10px;right:10px;height:1px;background:var(--ink);transition:.4s var(--ease)}
+#menuBtn span:nth-child(1){top:17px}#menuBtn span:nth-child(2){top:26px}
+#menuBtn.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+#menuBtn.open span:nth-child(2){top:21px;transform:rotate(-45deg)}
+#mobileMenu{display:none}
+
+/* layout */
+.wrap{max-width:1560px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section{position:relative}
+.eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--bronze);margin:0 0 18px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.25;margin:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:22px;margin-bottom:clamp(36px,6vw,72px)}
+.sec-head h2{font-size:clamp(28px,4vw,46px);letter-spacing:.06em}
+.sec-head .no{font-family:var(--serif);color:var(--bronze);font-size:15px;letter-spacing:.2em;white-space:nowrap}
+.lead{font-size:clamp(16px,1.5vw,19px);line-height:1.95;color:var(--ink2);max-width:760px}
+.caption{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-top:12px;display:flex;justify-content:space-between;gap:16px}
+.caption .idx{color:var(--bronze);letter-spacing:.2em;white-space:nowrap}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* hero */
+.hero{padding-top:calc(72px + clamp(36px,7vh,84px))}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.mask{overflow:hidden;display:block}
+.mask>span{display:block;transform:translateY(110%);animation:rise 1.15s var(--ease) forwards}
+.mask:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero h1{font-size:clamp(58px,11vw,158px);letter-spacing:.08em;line-height:1.08;font-weight:600}
+.hero .en{font-size:clamp(12px,1.6vw,17px);letter-spacing:.52em;color:var(--pine);margin-top:18px;text-transform:uppercase}
+.hero-meta{max-width:430px;padding-bottom:14px}
+.hero-meta p{margin:0;color:var(--ink2);font-size:15px;line-height:2}
+.hero-meta .rule{width:56px;height:1px;background:var(--bronze);margin-bottom:22px}
+.hero-fig{margin-top:clamp(36px,6vh,64px)}
+.hero-art{position:relative;overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);
+  background-image:linear-gradient(to right,rgba(51,70,63,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(51,70,63,.09) 1px,transparent 1px);
+  background-size:12.5% 25%;animation:heroIn 1.4s var(--ease) both}
+@keyframes heroIn{from{opacity:0}to{opacity:1}}
+.hero-art .plan-ghost{position:absolute;right:-2%;top:-14%;height:128%;width:auto;opacity:.13;pointer-events:none}
+.hero-art svg{display:block;width:100%;height:auto;position:relative;will-change:transform}
+.hero-art .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) forwards}
+.hero-art .d1{animation-delay:.15s}.hero-art .d2{animation-delay:.55s}.hero-art .d3{animation-delay:.95s}.hero-art .d4{animation-delay:1.25s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-art .fade-late{opacity:0;animation:heroIn 1.2s var(--ease) 1.5s forwards}
+.hero-tag{position:absolute;font-size:10.5px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.hero-tag.tl{top:16px;left:2px}.hero-tag.tr{top:16px;right:2px;color:var(--bronze)}
+.hero-tag.bl{bottom:16px;left:2px}.hero-tag.br{bottom:16px;right:2px}
+@media (max-width:900px){.hero-tag.tr,.hero-tag.bl,.hero-tag.br{display:none}.hero-art .plan-ghost{right:-18%;opacity:.1}}
+.scroll-hint{display:flex;align-items:center;gap:14px;margin:34px 0 0;font-size:11px;letter-spacing:.34em;color:var(--muted)}
+.scroll-hint .line{width:64px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.scroll-hint .line::after{content:"";position:absolute;inset:0;background:var(--bronze);transform:translateX(-100%);animation:sweep 2.6s var(--ease) infinite}
+@keyframes sweep{55%,100%{transform:translateX(100%)}}
+
+/* method */
+.method{padding-top:clamp(80px,12vw,150px)}
+.method h2{font-size:clamp(26px,3.6vw,42px);max-width:980px;letter-spacing:.03em;line-height:1.55}
+.method .lead{margin-top:28px}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(44px,7vw,80px);border-top:1px solid var(--line)}
+.method-grid article{padding:30px 34px 8px 0;border-right:1px solid var(--line)}
+.method-grid article+article{padding-left:34px}
+.method-grid article:last-child{border-right:0}
+.method-grid .num{font-family:var(--serif);color:var(--bronze);font-size:14px;letter-spacing:.24em}
+.method-grid h3{font-size:21px;margin:14px 0 10px;letter-spacing:.1em}
+.method-grid p{margin:0;color:var(--ink2);font-size:14.5px}
+
+/* about */
+.about{padding-top:clamp(90px,13vw,160px)}
+.about-grid{display:grid;grid-template-columns:minmax(280px,5fr) 7fr;gap:clamp(36px,6vw,96px);align-items:start}
+.portrait{position:sticky;top:104px}
+.portrait img{width:100%;height:auto}
+.about h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:.05em}
+.about .role{color:var(--pine);letter-spacing:.24em;font-size:13px;margin:16px 0 30px}
+.about p.body{color:var(--ink2);font-size:16px;line-height:2;margin:0 0 20px;max-width:720px}
+.info{margin-top:44px;border-top:1px solid var(--line)}
+.info-row{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.info-row dt{font-size:12px;letter-spacing:.3em;color:var(--bronze);padding-top:3px}
+.info-row dd{margin:0;font-size:14.5px;color:var(--ink2);line-height:2}
+.info-row dd b{font-weight:500;color:var(--ink)}
+.contact-line{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:34px}
+.contact-line a{font-size:15px;letter-spacing:.06em;border-bottom:1px solid var(--bronze);padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+
+/* index */
+.works{padding-top:clamp(90px,13vw,160px)}
+.index-list{border-top:1px solid var(--ink)}
+.index-row{display:grid;grid-template-columns:84px 1fr auto auto 40px;align-items:center;gap:clamp(14px,3vw,40px);padding:26px 10px;border-bottom:1px solid var(--line);transition:background .45s var(--ease),padding-left .45s var(--ease)}
+.index-row:hover{background:var(--paper);padding-left:22px}
+.index-row .no{font-family:var(--serif);font-size:20px;color:var(--muted);transition:color .4s}
+.index-row:hover .no{color:var(--bronze)}
+.index-row .t{font-family:var(--serif);font-size:clamp(19px,2.6vw,30px);letter-spacing:.05em}
+.index-row .cat,.index-row .role{font-size:12.5px;letter-spacing:.18em;color:var(--muted);white-space:nowrap}
+.index-row .arrow{font-size:20px;color:var(--bronze);transition:transform .45s var(--ease);text-align:right}
+.index-row:hover .arrow{transform:translateX(8px)}
+
+/* projects */
+.project{padding-top:clamp(90px,13vw,170px)}
+.proj-head{display:grid;grid-template-columns:minmax(240px,4fr) 8fr;gap:clamp(28px,5vw,80px);margin-bottom:clamp(36px,5vw,60px);align-items:start}
+.proj-head .pno{font-family:var(--serif);font-size:clamp(54px,7vw,96px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--bronze)}
+.proj-head .meta{margin-top:20px;font-size:12.5px;letter-spacing:.2em;color:var(--muted);line-height:2.1}
+.proj-head .meta b{color:var(--pine);font-weight:500}
+.proj-head h2{font-size:clamp(30px,4.6vw,56px);letter-spacing:.04em}
+.proj-head .desc{margin:24px 0 0;color:var(--ink2);font-size:16px;line-height:2;max-width:820px}
+figure{margin:0}
+.imgbtn{display:block;width:100%;padding:0;text-align:left;position:relative;overflow:hidden;background:transparent;border:0;box-shadow:none}
+.imgbtn img{width:100%;height:auto;transition:opacity .6s var(--ease)}
+.imgbtn::after{content:"查看大图";position:absolute;right:14px;bottom:14px;font-size:11px;letter-spacing:.26em;color:#fff;background:rgba(23,27,26,.55);backdrop-filter:blur(6px);padding:7px 12px 7px 15px;opacity:0;transform:translateY(6px);transition:.45s var(--ease);pointer-events:none}
+.imgbtn:hover img{opacity:.93}
+.imgbtn:hover::after,.imgbtn:focus-visible::after{opacity:1;transform:none}
+.crop{aspect-ratio:var(--ar)}
+.crop img{height:100%;object-fit:cover;object-position:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.grid-asym{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,3vw,40px);align-items:start}
+.grid-asym-r{display:grid;grid-template-columns:5fr 7fr;gap:clamp(18px,3vw,40px);align-items:start}
+.stack{display:grid;gap:clamp(36px,6vw,72px)}
+.offset{width:min(74%,1080px)}
+.offset-r{width:min(74%,1080px);margin-left:auto}
+.narrow{width:min(560px,100%);margin:0 auto}
+.plans{background:transparent;padding:0;border:0;box-shadow:none}
+.plans .imgbtn{background:transparent}
+.plans-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px);align-items:start}
+.plans-grid3>div,.plans-grid4>div{min-width:0}
+.plans-grid3 img,.plans-grid4 img{width:100%;height:auto}
+.plans-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,32px);align-items:start}
+.plan-label{font-family:var(--serif);letter-spacing:.24em;color:var(--pine);font-size:14px;margin-top:14px;text-align:center}
+/* 香澜郡三张平面图：等宽、等高画布、顶部水平对齐，标签同一水平线 */
+.plans-xianglan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);align-items:start}
+.plans-xianglan>div{min-width:0;display:flex;flex-direction:column}
+.plans-xianglan .imgbtn{width:100%}
+.plans-xianglan img{width:100%;height:auto;display:block}
+
+/* before / after */
+.ba{position:relative;overflow:hidden;background:transparent;box-shadow:none;border:0;aspect-ratio:var(--ar);touch-action:pan-y;cursor:ew-resize;--pos:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba .divider{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:rgba(255,255,255,.92);transform:translateX(-.5px);pointer-events:none}
+.ba .handle{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(250,248,243,.94);border:1px solid rgba(30,34,32,.25);display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:none}
+.ba .handle i{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ba .handle i:first-child{border-right:7px solid var(--pine)}
+.ba .handle i:last-child{border-left:7px solid var(--pine)}
+.ba .tag{position:absolute;top:14px;font-size:11px;letter-spacing:.3em;padding:6px 11px 6px 14px;background:rgba(23,27,26,.55);color:#fff;backdrop-filter:blur(6px);pointer-events:none}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px}
+.ba-expand{position:absolute;right:14px;bottom:14px;font-size:11px;letter-spacing:.26em;color:#fff;background:rgba(23,27,26,.55);backdrop-filter:blur(6px);padding:8px 12px 8px 15px;min-height:36px}
+.ba-expand:hover{background:rgba(23,27,26,.75)}
+
+/* research */
+.research{padding-top:clamp(90px,13vw,160px)}
+.research-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,6vw,96px);align-items:start}
+.research h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:.05em}
+.citation{border-top:1px solid var(--bronze);border-bottom:1px solid var(--line);padding:24px 0;margin-top:36px;font-size:14px;line-height:1.95;color:var(--ink2)}
+.citation .en{font-family:Georgia,serif;font-style:italic;color:var(--ink)}
+.research-items{margin-top:8px}
+.research-items article{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.research-items article:first-child{border-top:1px solid var(--line)}
+.research-items h3{font-size:19px;letter-spacing:.14em}
+.research-items p{margin:0;color:var(--ink2);font-size:14.5px}
+.paper-box{background:transparent;border:0;box-shadow:none;padding:0}
+.paper-box .imgbtn{background:transparent}
+
+/* other works */
+.other{padding-top:clamp(90px,13vw,160px)}
+.other h3{font-size:clamp(19px,2.4vw,26px);letter-spacing:.06em;margin-top:20px}
+.other p{margin:8px 0 0;color:var(--ink2);font-size:14.5px;max-width:640px}
+
+/* list */
+.list-sec{padding-top:clamp(90px,13vw,160px);padding-bottom:clamp(90px,12vw,150px)}
+.region{display:grid;grid-template-columns:170px 1fr;gap:clamp(20px,4vw,64px);padding:30px 0;border-bottom:1px solid var(--line)}
+.region:first-of-type{border-top:1px solid var(--ink)}
+.region h3{font-size:20px;letter-spacing:.3em;color:var(--pine)}
+.region ul{list-style:none;margin:0;padding:0}
+.region li{display:flex;justify-content:space-between;gap:24px;padding:9px 0;font-size:15px;color:var(--ink2);border-bottom:1px dotted var(--line)}
+.region li:last-child{border-bottom:0}
+.region li .r{color:var(--muted);font-size:13px;letter-spacing:.12em;white-space:nowrap;text-align:right}
+.note{margin-top:26px;font-size:13px;color:var(--muted);line-height:1.95;max-width:900px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,84px);border-top:1px solid var(--line)}
+.flow article{padding:28px 28px 4px 0;border-right:1px solid var(--line)}
+.flow article+article{padding-left:28px}
+.flow article:last-child{border-right:0}
+.flow .num{font-family:var(--serif);color:var(--bronze);letter-spacing:.24em;font-size:13px}
+.flow h3{font-size:19px;letter-spacing:.12em;margin:12px 0 8px}
+.flow p{margin:0;font-size:14px;color:var(--ink2)}
+
+/* contact */
+.contact{background:var(--dark);color:#ece7db;margin-top:0}
+.contact .wrap{padding-top:clamp(80px,11vw,140px);padding-bottom:calc(clamp(56px,8vw,90px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.contact img.logo{width:118px;height:auto}
+.contact h2{font-size:clamp(40px,7vw,84px);letter-spacing:.1em;margin-top:44px;font-weight:600}
+.contact .en{letter-spacing:.5em;font-size:12px;color:#b7ab92;margin-top:16px;text-transform:uppercase}
+.contact .who{margin-top:52px;font-size:16px;line-height:2.1;color:#cfc9ba}
+.contact .who b{font-family:var(--serif);font-size:22px;letter-spacing:.24em;color:#fff;font-weight:500}
+.contact-links{display:flex;flex-wrap:wrap;gap:18px 56px;margin-top:40px;padding-top:40px;border-top:1px solid rgba(216,208,194,.28)}
+.contact-links a{font-size:clamp(17px,2.4vw,24px);letter-spacing:.05em;padding:8px 0;border-bottom:1px solid var(--bronze);min-height:44px;display:inline-flex;align-items:center;transition:color .4s}
+.contact-links a:hover{color:#d8bd8d}
+.contact .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:72px;font-size:11.5px;letter-spacing:.26em;color:#8f8b7f;flex-wrap:wrap}
+#toTop{color:#cfc9ba;letter-spacing:.26em;font-size:11.5px;padding:10px 4px;min-height:40px}
+#toTop:hover{color:#fff}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:200;background:rgba(18,21,20,.96);display:none;flex-direction:column}
+#lightbox.open{display:flex;animation:lbIn .45s var(--ease)}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,44px);color:#cfc9ba;font-size:12px;letter-spacing:.3em}
+.lb-btn{width:46px;height:46px;color:#ece7db;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(236,231,219,.35);border-radius:50%;transition:.35s}
+.lb-btn:hover{background:rgba(236,231,219,.12)}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 clamp(8px,3vw,36px);min-height:0}
+.lb-stage img{max-width:min(1240px,100%);max-height:100%;width:auto;height:auto;object-fit:contain;border:0;box-shadow:none;background:transparent;transition:opacity .35s var(--ease)}
+.lb-cap{text-align:center;color:#cfc9ba;font-size:13px;letter-spacing:.18em;padding:18px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+@media (max-width:900px){
+  .navlinks{display:none}
+  #menuBtn{display:block}
+  #mobileMenu{display:none;position:fixed;inset:72px 0 auto 0;z-index:99;background:rgba(245,241,234,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px var(--pad) 26px}
+  #mobileMenu.open{display:block;animation:menuIn .45s var(--ease)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  #mobileMenu a{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:22px;letter-spacing:.16em;padding:16px 2px;border-bottom:1px solid var(--line);min-height:56px}
+  #mobileMenu a span{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--bronze)}
+  .method-grid,.flow{grid-template-columns:1fr}
+  .method-grid article,.flow article{border-right:0;border-bottom:1px solid var(--line);padding:24px 0}
+  .method-grid article+article,.flow article+article{padding-left:0}
+  .about-grid,.research-grid,.proj-head{grid-template-columns:1fr}
+  .portrait{position:static;width:min(440px,100%)}
+  .index-row{grid-template-columns:52px 1fr 30px;row-gap:4px}
+  .index-row .cat{display:none}
+  .index-row .role{grid-column:2;text-align:left}
+  .index-row .arrow{grid-row:1/3;grid-column:3}
+  .grid2,.grid-asym,.grid-asym-r{grid-template-columns:1fr}
+  .plans-grid3{grid-template-columns:repeat(3,1fr);gap:10px}
+  .plans-xianglan{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .plan-label{font-size:12px;margin-top:8px}
+  .plans-grid4{grid-template-columns:1fr 1fr}
+  .offset,.offset-r{width:100%}
+  .region{grid-template-columns:1fr;gap:10px}
+  .region li{flex-direction:column;gap:2px}
+  .region li .r{text-align:left}
+  .research-items article{grid-template-columns:1fr;gap:6px}
+  .info-row{grid-template-columns:86px 1fr;gap:16px}
+  .hero h1{font-size:clamp(54px,17vw,84px)}
+  .lb-stage .lb-btn{position:absolute;bottom:96px;z-index:2;background:rgba(23,27,26,.55)}
+  #lbPrev{left:16px}#lbNext{right:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .mask>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="siteHeader">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="别玺昊 — 回到顶部">
+      <img src="images/000.png" width="201" height="113" alt="别玺昊标志">
+      <span class="name">别玺昊<small>BIE XIHAO</small></span>
+    </a>
+    <div class="navlinks">
+      <a href="#about" data-spy="about">关于</a>
+      <a href="#works" data-spy="works">作品</a>
+      <a href="#research" data-spy="research">研究</a>
+      <a href="#list" data-spy="list">项目清单</a>
+      <a href="#contact" data-spy="contact">联系</a>
+    </div>
+    <button id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </nav>
+</header>
+<div id="mobileMenu">
+  <a href="#about">关于 <span>ABOUT</span></a>
+  <a href="#works">作品 <span>WORKS</span></a>
+  <a href="#research">研究 <span>RESEARCH</span></a>
+  <a href="#list">项目清单 <span>PROJECTS</span></a>
+  <a href="#contact">联系 <span>CONTACT</span></a>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <p class="eyebrow reveal">Bie Xihao — Portfolio 2026</p>
+    <div class="hero-top">
+      <div>
+        <h1>
+          <span class="mask"><span>真实营造</span></span>
+        </h1>
+        <p class="en reveal">Build with Integrity</p>
+      </div>
+      <div class="hero-meta reveal">
+        <div class="rule"></div>
+        <p>研究方向：人因室内环境。<br>实践范围：建筑改造、室内设计、庭院营造。</p>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <div class="hero-art" role="img" aria-label="以本人标志的框架、屋顶折线与基座为母题的抽象线条构图">
+        <img class="plan-ghost" src="images/001.webp" width="1250" height="1910" alt="" aria-hidden="true">
+        <svg id="heroArt" viewBox="0 0 1200 620" fill="none" aria-hidden="true" focusable="false">
+          <!-- frame -->
+          <rect class="draw d1" pathLength="1" x="330" y="72" width="540" height="428" stroke="#33463f" stroke-width="1.5"/>
+          <!-- bronze circle + crosshair -->
+          <circle class="draw d3" pathLength="1" cx="930" cy="168" r="92" stroke="#9a7b4f" stroke-width="1.5"/>
+          <path class="fade-late" d="M930 44v248M806 168h248" stroke="#9a7b4f" stroke-width="1"/>
+          <circle class="fade-late" cx="930" cy="168" r="4" fill="#9a7b4f"/>
+          <!-- double roof line (logo motif) -->
+          <path class="draw d2" pathLength="1" d="M168 402 L556 188 Q600 164 644 188 L1032 402" stroke="#1e2220" stroke-width="27" stroke-linejoin="round"/>
+          <path class="draw d3" pathLength="1" d="M330 424 L562 246 Q600 226 638 246 L870 424" stroke="#1e2220" stroke-width="5" stroke-linejoin="round"/>
+          <!-- base -->
+          <path class="draw d4" pathLength="1" d="M92 500 H1108" stroke="#1e2220" stroke-width="13"/>
+          <rect class="fade-late" x="330" y="507" width="540" height="58" fill="#1e2220"/>
+          <!-- dimension ticks -->
+          <g class="fade-late" stroke="#9a7b4f" stroke-width="1">
+            <path d="M330 40v18M600 40v18M870 40v18M330 49h540"/>
+            <path d="M64 500h18M64 402h18M73 402v98"/>
+          </g>
+        </svg>
+        <span class="hero-tag tl">Frame — Roof — Base</span>
+        <span class="hero-tag tr">01 / 07 Selected Works</span>
+        <span class="hero-tag bl">青岛 · 济南 · 潍坊 · 北京</span>
+        <span class="hero-tag br">建筑改造 / 室内 / 庭院 / 研究</span>
+      </div>
+      <figcaption class="caption"><span>标志几何：框架、双层屋顶线与基座</span><span class="idx">BIE XIHAO / PORTFOLIO 2026</span></figcaption>
+    </figure>
+    <p class="scroll-hint" aria-hidden="true"><span class="line"></span>向下滚动</p>
+  </section>
+
+  <!-- METHOD -->
+  <section class="method wrap" aria-labelledby="methodTitle">
+    <p class="eyebrow reveal">Method</p>
+    <h2 id="methodTitle" class="reveal">设计依据使用需求、既有条件与实施条件确定。研究关注光环境、热舒适与使用者感知。</h2>
+    <p class="lead reveal">教育与研究背景包括建筑历史、木构营造和人因室内环境。项目工作包括方案设计、深化设计、施工图和现场对接，具体承担的工作内容在每个项目中分别标注。</p>
+    <div class="method-grid">
+      <article class="reveal"><div class="num">01</div><h3>环境条件</h3><p>分析采光、供暖条件与使用者感知。</p></article>
+      <article class="reveal"><div class="num">02</div><h3>既有条件</h3><p>改造项目核对现状、结构与使用要求后确定设计内容。</p></article>
+      <article class="reveal"><div class="num">03</div><h3>实施过程</h3><p>工作包括方案、深化、施工图与现场对接，角色逐项标注。</p></article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about wrap" id="about" aria-labelledby="aboutTitle">
+    <div class="sec-head reveal"><h2 id="aboutTitle">关于</h2><span class="no">ABOUT</span></div>
+    <div class="about-grid">
+      <figure class="portrait">
+        <button class="imgbtn" type="button" aria-label="查看大图：别玺昊照片">
+          <img src="images/002.webp" width="1756" height="1756" alt="别玺昊本人照片" loading="lazy" data-lightbox data-caption="别玺昊">
+        </button>
+        <figcaption class="caption"><span>别玺昊</span><span class="idx">BIE XIHAO</span></figcaption>
+      </figure>
+      <div>
+        <h2 class="reveal">别玺昊</h2>
+        <p class="role reveal">建筑设计师 · 人因室内环境研究</p>
+        <p class="body reveal">建筑学硕士，研究涉及建筑历史、建筑光热环境、使用者空间体验与情绪感知。参与发表 SCI 论文 3 篇，具备建筑改造、室内设计与庭院营造的项目经历，工作贯穿方案、深化、施工图与现场对接。</p>
+        <p class="body reveal">同时长期将 AI 工具引入设计工作流：熟悉以 Codex、Claude Code 等工具通过 MCP 连接设计软件，用于方案推演、图纸整理与跨软件协作。</p>
+        <dl class="info reveal">
+          <div class="info-row"><dt>教育</dt><dd><b>2021–2024</b>　青岛理工大学 建筑学硕士（人因室内环境方向）<br><b>2016–2021</b>　青岛城市学院 建筑学本科</dd></div>
+          <div class="info-row"><dt>工作</dt><dd><b>2025.02–2026.08</b>　清泓营造设计事务所 设计师<br><b>2024.11–2025.02</b>　五月设计工作室 助理设计师</dd></div>
+          <div class="info-row"><dt>荣誉</dt><dd>2024 山东省高校研究生创新成果奖<br>2023 SCI 一区期刊《Building &amp; Environment》发文<br>2019 营造比赛二等奖</dd></div>
+        </dl>
+        <div class="contact-line reveal">
+          <a href="mailto:fskosen@icloud.com">fskosen@icloud.com</a>
+          <a href="tel:+8617864283499">178 6428 3499</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <section class="works wrap" id="works" aria-labelledby="worksTitle">
+    <div class="sec-head reveal"><h2 id="worksTitle">精选作品</h2><span class="no">SELECTED WORKS · 01–07</span></div>
+    <nav class="index-list" aria-label="作品索引">
+      <a class="index-row reveal" href="#p01"><span class="no">01</span><span class="t">青岛 · 香澜郡别墅</span><span class="cat">居住改造 / 室内</span><span class="role">主案</span><span class="arrow">→</span></a>
+      <a class="index-row reveal" href="#p02"><span class="no">02</span><span class="t">青岛 · 弄海园别墅</span><span class="cat">居住 / 方案</span><span class="role">方案</span><span class="arrow">→</span></a>
+      <a class="index-row reveal" href="#p03"><span class="no">03</span><span class="t">青岛 · 海信慧园</span><span class="cat">居住改造 / 室内</span><span class="role">主案</span><span class="arrow">→</span></a>
+      <a class="index-row reveal" href="#p04"><span class="no">04</span><span class="t">青岛 · 双星厂房改造酒店</span><span class="cat">城市更新 / 建筑改造</span><span class="role">方案 + 效果</span><span class="arrow">→</span></a>
+      <a class="index-row reveal" href="#p05"><span class="no">05</span><span class="t">潍坊 · 胶河花园别墅改造</span><span class="cat">居住改造 / 庭院</span><span class="role">参与</span><span class="arrow">→</span></a>
+      <a class="index-row reveal" href="#p06"><span class="no">06</span><span class="t">济南 · 保利天禧</span><span class="cat">居住 / 施工落地</span><span class="role">施工图 + 对接</span><span class="arrow">→</span></a>
+      <a class="index-row reveal" href="#p07"><span class="no">07</span><span class="t">北京 · POKE 具身智能公司展厅</span><span class="cat">办公 / 展陈</span><span class="role">参与 / 对接</span><span class="arrow">→</span></a>
+    </nav>
+  </section>
+
+  <!-- 01 香澜郡 -->
+  <section class="project wrap" id="p01" aria-labelledby="p01t">
+    <div class="proj-head">
+      <div class="reveal"><div class="pno">01</div><p class="meta">青岛 QINGDAO<br>居住改造 / 室内<br>角色：<b>主案设计</b></p></div>
+      <div class="reveal"><h2 id="p01t">香澜郡别墅</h2>
+        <p class="desc">本人承担主案设计。图面内容包括客厅、餐厅、书房、卧室和浴室。公共区采用客厅与餐厅连续布置的方式，室内主要使用木色、浅色墙面和绿色家具进行色彩区分。</p></div>
+    </div>
+    <div class="stack">
+      <figure class="reveal">
+        <button class="imgbtn crop" style="--ar:2.35" type="button" aria-label="查看大图：香澜郡别墅公共区">
+          <img src="images/003.webp" width="2510" height="762" alt="香澜郡别墅客厅与餐厅连续布置的公共区" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 公共区">
+        </button>
+        <figcaption class="caption"><span>公共区：客厅与餐厅连续布置</span><span class="idx">01 — 01</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="plans"><div class="plans-xianglan">
+          <div><button class="imgbtn" type="button" aria-label="查看大图：香澜郡别墅 1F 平面图"><img src="images/001.webp" width="1250" height="1910" alt="香澜郡别墅 1F 平面图" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 平面图 1F"></button><div class="plan-label">1F</div></div>
+          <div><button class="imgbtn" type="button" aria-label="查看大图：香澜郡别墅 2F 平面图"><img src="images/004.webp" width="1250" height="1910" alt="香澜郡别墅 2F 平面图" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 平面图 2F"></button><div class="plan-label">2F</div></div>
+          <div><button class="imgbtn" type="button" aria-label="查看大图：香澜郡别墅 3F 平面图"><img src="images/005.webp" width="1250" height="1910" alt="香澜郡别墅 3F 平面图" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 平面图 3F"></button><div class="plan-label">3F</div></div>
+        </div></div>
+        <figcaption class="caption"><span>平面图：1F / 2F / 3F</span><span class="idx">01 — 02</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="ba" style="--ar:1566/883" data-ba>
+          <img src="images/006.webp" width="1566" height="883" alt="香澜郡别墅改造后" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 改造后">
+          <img class="before" src="images/007.webp" width="1566" height="882" alt="香澜郡别墅改造前" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 改造前">
+          <span class="tag l">改造前</span><span class="tag r">改造后</span>
+          <div class="divider"></div>
+          <button class="handle" type="button" role="slider" aria-label="改造前后对比滑杆" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><i></i></button>
+          <button class="ba-expand" type="button">查看原图</button>
+        </div>
+        <figcaption class="caption"><span>改造前后对比（拖动滑杆）</span><span class="idx">01 — 03</span></figcaption>
+      </figure>
+      <figure class="reveal offset">
+        <button class="imgbtn" type="button" aria-label="查看大图：香澜郡书房"><img src="images/008.webp" width="2162" height="1227" alt="香澜郡别墅书房" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 书房"></button>
+        <figcaption class="caption"><span>书房</span><span class="idx">01 — 04</span></figcaption>
+      </figure>
+      <div class="grid2">
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：香澜郡卧室一"><img src="images/009.webp" width="2162" height="1225" alt="香澜郡别墅卧室" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 卧室"></button><figcaption class="caption"><span>卧室</span><span class="idx">01 — 05</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：香澜郡卧室二"><img src="images/010.webp" width="2162" height="1227" alt="香澜郡别墅卧室" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 卧室"></button><figcaption class="caption"><span>卧室</span><span class="idx">01 — 06</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：香澜郡卧室三"><img src="images/011.webp" width="2162" height="1225" alt="香澜郡别墅卧室" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 卧室"></button><figcaption class="caption"><span>卧室</span><span class="idx">01 — 07</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：香澜郡浴室"><img src="images/012.webp" width="2162" height="1217" alt="香澜郡别墅浴室" loading="lazy" data-lightbox data-caption="01 香澜郡别墅 · 浴室"></button><figcaption class="caption"><span>浴室</span><span class="idx">01 — 08</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 弄海园 -->
+  <section class="project wrap" id="p02" aria-labelledby="p02t">
+    <div class="proj-head">
+      <div class="reveal"><div class="pno">02</div><p class="meta">青岛 QINGDAO<br>居住 / 方案<br>角色：<b>方案设计</b></p></div>
+      <div class="reveal"><h2 id="p02t">弄海园别墅</h2>
+        <p class="desc">本人承担方案设计。项目共四层，图面包括客厅、卧室、带天窗的公共空间和坡屋顶下的活动空间。客厅使用拱形窗、水晶灯和壁炉等元素，其他空间采用较为简洁的家具和色彩布置。</p></div>
+    </div>
+    <div class="stack">
+      <figure class="reveal">
+        <button class="imgbtn" type="button" aria-label="查看大图：弄海园别墅客厅"><img src="images/013.webp" width="2161" height="1211" alt="弄海园别墅客厅，含拱形窗、水晶灯与壁炉" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 客厅"></button>
+        <figcaption class="caption"><span>客厅：拱形窗、水晶灯与壁炉</span><span class="idx">02 — 01</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="plans"><div class="plans-grid4">
+          <div><button class="imgbtn" type="button" aria-label="查看大图：弄海园负一层平面图"><img src="images/014.webp" width="2173" height="1700" alt="弄海园别墅负一层平面图" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 平面图 -1F"></button><div class="plan-label">-1F</div></div>
+          <div><button class="imgbtn" type="button" aria-label="查看大图：弄海园一层平面图"><img src="images/015.webp" width="2173" height="1700" alt="弄海园别墅一层平面图" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 平面图 1F"></button><div class="plan-label">1F</div></div>
+          <div><button class="imgbtn" type="button" aria-label="查看大图：弄海园二层平面图"><img src="images/016.webp" width="2173" height="1700" alt="弄海园别墅二层平面图" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 平面图 2F"></button><div class="plan-label">2F</div></div>
+          <div><button class="imgbtn" type="button" aria-label="查看大图：弄海园三层平面图"><img src="images/017.webp" width="2173" height="1700" alt="弄海园别墅三层平面图" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 平面图 3F"></button><div class="plan-label">3F</div></div>
+        </div></div>
+        <figcaption class="caption"><span>平面图：-1F / 1F / 2F / 3F</span><span class="idx">02 — 02</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <button class="imgbtn" type="button" aria-label="查看大图：弄海园带天窗的公共空间"><img src="images/018.webp" width="2239" height="1132" alt="弄海园别墅带天窗的公共空间" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 带天窗的公共空间"></button>
+        <figcaption class="caption"><span>带天窗的公共空间</span><span class="idx">02 — 03</span></figcaption>
+      </figure>
+      <div class="grid2">
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：弄海园客厅"><img src="images/019.webp" width="1921" height="1209" alt="弄海园别墅客厅" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 客厅"></button><figcaption class="caption"><span>客厅</span><span class="idx">02 — 04</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：弄海园卧室"><img src="images/020.webp" width="1921" height="1139" alt="弄海园别墅卧室" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 卧室"></button><figcaption class="caption"><span>卧室</span><span class="idx">02 — 05</span></figcaption></figure>
+      </div>
+      <figure class="reveal offset-r">
+        <button class="imgbtn" type="button" aria-label="查看大图：弄海园坡屋顶下的活动空间"><img src="images/021.webp" width="1921" height="1209" alt="弄海园别墅坡屋顶下的活动空间" loading="lazy" data-lightbox data-caption="02 弄海园别墅 · 坡屋顶下的活动空间"></button>
+        <figcaption class="caption"><span>坡屋顶下的活动空间</span><span class="idx">02 — 06</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 海信慧园 -->
+  <section class="project wrap" id="p03" aria-labelledby="p03t">
+    <div class="proj-head">
+      <div class="reveal"><div class="pno">03</div><p class="meta">青岛 QINGDAO<br>居住改造 / 室内<br>角色：<b>主案设计</b></p></div>
+      <div class="reveal"><h2 id="p03t">海信慧园</h2>
+        <p class="desc">本人承担主案设计。设计内容包括客餐厅、衣帽间和收纳系统。客餐厅采用连续布置，电视墙与整墙书架结合设置；室内以浅色为主，家具和柜体采用统一色调。</p></div>
+    </div>
+    <div class="stack">
+      <figure class="reveal">
+        <button class="imgbtn crop" style="--ar:2.2" type="button" aria-label="查看大图：海信慧园客餐厅">
+          <img src="images/022.webp" width="2392" height="874" alt="海信慧园客餐厅，电视墙与整墙书架结合设置" loading="lazy" data-lightbox data-caption="03 海信慧园 · 客餐厅">
+        </button>
+        <figcaption class="caption"><span>客餐厅：电视墙与整墙书架结合设置</span><span class="idx">03 — 01</span></figcaption>
+      </figure>
+      <figure class="reveal offset">
+        <div class="plans"><button class="imgbtn" type="button" aria-label="查看大图：海信慧园平面图"><img src="images/023.webp" width="1179" height="1270" alt="海信慧园平面图" loading="lazy" data-lightbox data-caption="03 海信慧园 · 平面图"></button></div>
+        <figcaption class="caption"><span>平面图</span><span class="idx">03 — 02</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="ba" style="--ar:1810/636" data-ba>
+          <img src="images/024.webp" width="1810" height="636" alt="海信慧园改造后" loading="lazy" data-lightbox data-caption="03 海信慧园 · 改造后">
+          <img class="before" src="images/025.webp" width="1810" height="635" alt="海信慧园改造前" loading="lazy" data-lightbox data-caption="03 海信慧园 · 改造前">
+          <span class="tag l">改造前</span><span class="tag r">改造后</span>
+          <div class="divider"></div>
+          <button class="handle" type="button" role="slider" aria-label="改造前后对比滑杆" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><i></i></button>
+          <button class="ba-expand" type="button">查看原图</button>
+        </div>
+        <figcaption class="caption"><span>改造前后对比（拖动滑杆）</span><span class="idx">03 — 03</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <button class="imgbtn crop" style="--ar:2.4" type="button" aria-label="查看大图：海信慧园客餐厅全景">
+          <img src="images/026.webp" width="2525" height="852" alt="海信慧园客餐厅连续布置" loading="lazy" data-lightbox data-caption="03 海信慧园 · 客餐厅">
+        </button>
+        <figcaption class="caption"><span>客餐厅连续布置，家具与柜体采用统一色调</span><span class="idx">03 — 04</span></figcaption>
+      </figure>
+      <div class="grid-asym">
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：海信慧园衣帽间通道与柜体"><img src="images/027.webp" width="1566" height="1430" alt="海信慧园衣帽间通道与柜体" loading="lazy" data-lightbox data-caption="03 海信慧园 · 衣帽间通道与柜体"></button><figcaption class="caption"><span>衣帽间通道与柜体</span><span class="idx">03 — 05</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：海信慧园衣帽间"><img src="images/028.webp" width="1133" height="1876" alt="海信慧园衣帽间" loading="lazy" data-lightbox data-caption="03 海信慧园 · 衣帽间"></button><figcaption class="caption"><span>衣帽间</span><span class="idx">03 — 06</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 双星 -->
+  <section class="project wrap" id="p04" aria-labelledby="p04t">
+    <div class="proj-head">
+      <div class="reveal"><div class="pno">04</div><p class="meta">青岛 QINGDAO<br>城市更新 / 建筑改造<br>角色：<b>方案 + 效果</b></p></div>
+      <div class="reveal"><h2 id="p04t">双星厂房改造酒店</h2>
+        <p class="desc">本人承担方案与效果图相关工作。方案图面包括建筑立面、沿街面、入口和内庭院。立面采用规则的框架划分，并在各层设置绿化；首层设置入口和面向街道的公共空间。</p></div>
+    </div>
+    <div class="stack">
+      <figure class="reveal">
+        <button class="imgbtn" type="button" aria-label="查看大图：双星厂房改造酒店立面"><img src="images/029.webp" width="2129" height="1197" alt="双星厂房改造酒店建筑立面，框架划分与各层绿化" loading="lazy" data-lightbox data-caption="04 双星厂房改造酒店 · 建筑立面"></button>
+        <figcaption class="caption"><span>建筑立面：框架划分与各层绿化</span><span class="idx">04 — 01</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="ba" style="--ar:1566/878" data-ba>
+          <img src="images/030.webp" width="1566" height="878" alt="双星厂房改造后立面" loading="lazy" data-lightbox data-caption="04 双星厂房改造酒店 · 改造后立面">
+          <img class="before" src="images/031.webp" width="1566" height="878" alt="双星厂房改造前立面" loading="lazy" data-lightbox data-caption="04 双星厂房改造酒店 · 改造前立面">
+          <span class="tag l">改造前</span><span class="tag r">改造后</span>
+          <div class="divider"></div>
+          <button class="handle" type="button" role="slider" aria-label="立面改造前后对比滑杆" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><i></i></button>
+          <button class="ba-expand" type="button">查看原图</button>
+        </div>
+        <figcaption class="caption"><span>立面改造前后对比（拖动滑杆）</span><span class="idx">04 — 02</span></figcaption>
+      </figure>
+      <div class="grid2">
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：双星沿街面"><img src="images/032.webp" width="1840" height="1235" alt="双星厂房改造酒店沿街面" loading="lazy" data-lightbox data-caption="04 双星厂房改造酒店 · 沿街面"></button><figcaption class="caption"><span>沿街面</span><span class="idx">04 — 03</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：双星内庭院"><img src="images/033.webp" width="1791" height="1204" alt="双星厂房改造酒店内庭院" loading="lazy" data-lightbox data-caption="04 双星厂房改造酒店 · 内庭院"></button><figcaption class="caption"><span>内庭院</span><span class="idx">04 — 04</span></figcaption></figure>
+      </div>
+      <figure class="reveal">
+        <button class="imgbtn" type="button" aria-label="查看大图：双星入口"><img src="images/034.webp" width="2417" height="1039" alt="双星厂房改造酒店首层入口与面向街道的公共空间" loading="lazy" data-lightbox data-caption="04 双星厂房改造酒店 · 入口"></button>
+        <figcaption class="caption"><span>入口与面向街道的公共空间</span><span class="idx">04 — 05</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 05 胶河 -->
+  <section class="project wrap" id="p05" aria-labelledby="p05t">
+    <div class="proj-head">
+      <div class="reveal"><div class="pno">05</div><p class="meta">潍坊 WEIFANG<br>居住改造 / 庭院<br>角色：<b>参与设计</b></p></div>
+      <div class="reveal"><h2 id="p05t">胶河花园别墅改造</h2>
+        <p class="desc">本人参与设计。改造内容包括建筑立面、庭院和室内空间。改造后立面采用浅色墙面、深色屋面和大面积玻璃；庭院包括草坪、松和景石。</p></div>
+    </div>
+    <div class="stack">
+      <figure class="reveal">
+        <button class="imgbtn" type="button" aria-label="查看大图：胶河花园别墅改造后立面与庭院"><img src="images/035.webp" width="2126" height="1205" alt="胶河花园别墅改造后立面与庭院，浅色墙面、深色屋面与大面积玻璃" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 立面与庭院"></button>
+        <figcaption class="caption"><span>改造后立面与庭院</span><span class="idx">05 — 01</span></figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="ba" style="--ar:1566/1062" data-ba>
+          <img src="images/036.webp" width="1566" height="1062" alt="胶河花园别墅改造后全景" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 改造后全景">
+          <img class="before" src="images/037.webp" width="1566" height="1062" alt="胶河花园别墅改造前全景" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 改造前全景">
+          <span class="tag l">改造前</span><span class="tag r">改造后</span>
+          <div class="divider"></div>
+          <button class="handle" type="button" role="slider" aria-label="全景改造前后对比滑杆" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><i></i></button>
+          <button class="ba-expand" type="button">查看原图</button>
+        </div>
+        <figcaption class="caption"><span>全景改造前后对比（拖动滑杆）</span><span class="idx">05 — 02</span></figcaption>
+      </figure>
+      <div class="grid-asym-r">
+        <figure class="reveal">
+          <div class="ba" style="--ar:1282/1928" data-ba>
+            <img src="images/038.webp" width="1282" height="1928" alt="胶河花园别墅局部改造后，图面标注 2025" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 局部对比 2025">
+            <img class="before" src="images/039.webp" width="1282" height="1928" alt="胶河花园别墅局部改造前，图面标注 2022" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 局部对比 2022">
+            <span class="tag l">2022</span><span class="tag r">2025</span>
+            <div class="divider"></div>
+            <button class="handle" type="button" role="slider" aria-label="局部改造前后对比滑杆" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><i></i></button>
+            <button class="ba-expand" type="button">查看原图</button>
+          </div>
+          <figcaption class="caption"><span>局部对比，图面标注 2022 / 2025</span><span class="idx">05 — 03</span></figcaption>
+        </figure>
+        <figure class="reveal">
+          <button class="imgbtn" type="button" aria-label="查看大图：胶河花园别墅室内空间"><img src="images/040.webp" width="1573" height="1268" alt="胶河花园别墅室内空间" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 室内空间"></button>
+          <figcaption class="caption"><span>室内空间</span><span class="idx">05 — 04</span></figcaption>
+        </figure>
+      </div>
+      <figure class="reveal">
+        <div class="ba" style="--ar:1566/1060" data-ba>
+          <img src="images/041.webp" width="1566" height="1060" alt="胶河花园别墅室内改造后" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 室内改造后">
+          <img class="before" src="images/042.webp" width="1566" height="1061" alt="胶河花园别墅室内改造前" loading="lazy" data-lightbox data-caption="05 胶河花园别墅改造 · 室内改造前">
+          <span class="tag l">改造前</span><span class="tag r">改造后</span>
+          <div class="divider"></div>
+          <button class="handle" type="button" role="slider" aria-label="室内改造前后对比滑杆" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><i></i></button>
+          <button class="ba-expand" type="button">查看原图</button>
+        </div>
+        <figcaption class="caption"><span>室内改造前后对比（拖动滑杆）</span><span class="idx">05 — 05</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 06 保利天禧 -->
+  <section class="project wrap" id="p06" aria-labelledby="p06t">
+    <div class="proj-head">
+      <div class="reveal"><div class="pno">06</div><p class="meta">济南 JINAN<br>居住 / 施工落地<br>角色：<b>施工图 + 对接</b></p></div>
+      <div class="reveal"><h2 id="p06t">保利天禧</h2>
+        <p class="desc">本人承担施工图与现场对接工作。图面包括客厅、餐厅、厨房和书房。室内以黑色、白色和浅色地面为主，餐厅墙面设置高饱和度艺术作品，客厅墙面采用深色柜体与浅色家具。</p></div>
+    </div>
+    <div class="stack">
+      <figure class="reveal">
+        <button class="imgbtn crop" style="--ar:2.35" type="button" aria-label="查看大图：保利天禧室内全景">
+          <img src="images/043.webp" width="2451" height="741" alt="保利天禧室内全景，黑色、白色与浅色地面" loading="lazy" data-lightbox data-caption="06 保利天禧 · 室内全景">
+        </button>
+        <figcaption class="caption"><span>室内全景</span><span class="idx">06 — 01</span></figcaption>
+      </figure>
+      <div class="grid2">
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：保利天禧客厅"><img src="images/044.webp" width="1639" height="1235" alt="保利天禧客厅，深色柜体与浅色家具" loading="lazy" data-lightbox data-caption="06 保利天禧 · 客厅"></button><figcaption class="caption"><span>客厅：深色柜体与浅色家具</span><span class="idx">06 — 02</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：保利天禧餐厅"><img src="images/045.webp" width="1669" height="1257" alt="保利天禧餐厅，墙面设置高饱和度艺术作品" loading="lazy" data-lightbox data-caption="06 保利天禧 · 餐厅"></button><figcaption class="caption"><span>餐厅：墙面高饱和度艺术作品</span><span class="idx">06 — 03</span></figcaption></figure>
+      </div>
+      <div class="grid-asym">
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：保利天禧书房"><img src="images/046.webp" width="1677" height="1262" alt="保利天禧书房" loading="lazy" data-lightbox data-caption="06 保利天禧 · 书房"></button><figcaption class="caption"><span>书房</span><span class="idx">06 — 04</span></figcaption></figure>
+        <figure class="reveal"><button class="imgbtn" type="button" aria-label="查看大图：保利天禧室内局部"><img src="images/047.webp" width="1552" height="2055" alt="保利天禧室内局部" loading="lazy" data-lightbox data-caption="06 保利天禧 · 室内局部"></button><figcaption class="caption"><span>室内局部</span><span class="idx">06 — 05</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 POKE -->
+  <section class="project wrap" id="p07" aria-labelledby="p07t">
+    <div class="proj-head">
+      <div class="reveal"><div class="pno">07</div><p class="meta">北京 BEIJING<br>办公 / 展陈<br>角色：<b>参与 / 对接</b></p></div>
+      <div class="reveal"><h2 id="p07t">POKE 具身智能公司展厅</h2>
+        <p class="desc">本人参与设计并承担对接工作。图面显示展陈、办公和交流功能位于同一连续空间内，室内采用浅色墙面、浅色地面和低矮家具，靠窗区域设置座位。</p></div>
+    </div>
+    <figure class="reveal">
+      <button class="imgbtn crop" style="--ar:2.4" type="button" aria-label="查看大图：POKE 展厅连续空间">
+        <img src="images/048.webp" width="2608" height="574" alt="POKE 具身智能公司展厅，展陈、办公与交流位于同一连续空间" loading="lazy" data-lightbox data-caption="07 POKE 具身智能公司展厅 · 连续空间">
+      </button>
+      <figcaption class="caption"><span>展陈、办公与交流位于同一连续空间；点击查看完整原图</span><span class="idx">07 — 01</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="research wrap" id="research" aria-labelledby="researchTitle">
+    <div class="sec-head reveal"><h2 id="researchTitle">研究</h2><span class="no">RESEARCH</span></div>
+    <div class="research-grid">
+      <div>
+        <h2 class="reveal">人因室内环境研究</h2>
+        <p class="lead reveal" style="margin-top:26px">硕士阶段的研究内容为热历史对集中供暖环境适应性的影响。围绕集中供暖环境与热历史展开的连续现场调研，成果发表于建筑学与环境学一区期刊，并获山东省高校研究生创新成果奖。参与发表 SCI 论文 3 篇。</p>
+        <div class="citation reveal">
+          <span class="en">Adaptability law of central heating environment under the effect of thermal history: A continuous field survey</span><br>
+          Chao Jia, Xihao Bie, et al., <i>Building and Environment</i> 245 (2023) 110866。第二作者。
+        </div>
+      </div>
+      <div class="research-items">
+        <article class="reveal"><h3>光环境</h3><p>研究采光条件与使用者感知。</p></article>
+        <article class="reveal"><h3>热舒适</h3><p>研究供暖环境、热历史与热适应。</p></article>
+        <article class="reveal"><h3>情绪感知</h3><p>记录使用者对空间环境的主观评价。</p></article>
+      </div>
+    </div>
+    <figure class="reveal" style="margin-top:clamp(44px,6vw,72px)">
+      <div class="paper-box"><button class="imgbtn" type="button" aria-label="查看大图：论文图面"><img src="images/049.webp" width="2289" height="962" alt="Building and Environment 论文图面" loading="lazy" data-lightbox data-caption="研究 · Building and Environment 245 (2023) 110866"></button></div>
+      <figcaption class="caption"><span>论文图面：Building and Environment 245 (2023) 110866</span><span class="idx">RESEARCH</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- OTHER -->
+  <section class="other wrap" aria-labelledby="otherTitle">
+    <div class="sec-head reveal"><h2 id="otherTitle">其他作品</h2><span class="no">OTHER WORKS</span></div>
+    <div class="stack">
+      <div class="grid2">
+        <article class="reveal">
+          <figure><button class="imgbtn" type="button" aria-label="查看大图：雄安新区城市设计习作"><img src="images/050.webp" width="1752" height="1238" alt="雄安新区城市设计习作图面" loading="lazy" data-lightbox data-caption="其他作品 · 城市设计习作 雄安新区"></button></figure>
+          <h3>城市设计习作 · 雄安新区</h3><p>图面包括城市空间分析、功能布置和建筑形态设计。</p>
+        </article>
+        <article class="reveal">
+          <figure><button class="imgbtn" type="button" aria-label="查看大图：古建筑抄绘"><img src="images/051.webp" width="1504" height="846" alt="古建筑抄绘图面" loading="lazy" data-lightbox data-caption="其他作品 · 古建筑抄绘"></button></figure>
+          <h3>古建筑抄绘</h3><p>抄绘内容依据梁思成《图像中国建筑史》图版。</p>
+        </article>
+      </div>
+      <article class="reveal">
+        <figure><button class="imgbtn" type="button" aria-label="查看大图：木构营造作品川林"><img src="images/052.webp" width="2345" height="932" alt="木构营造作品川林的图纸与实物搭建照片" loading="lazy" data-lightbox data-caption="其他作品 · 木构营造作品 川林"></button></figure>
+        <h3>木构营造作品 · 川林</h3><p>图面包括木构设计图纸和实物搭建照片。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section class="list-sec wrap" id="list" aria-labelledby="listTitle">
+    <div class="sec-head reveal"><h2 id="listTitle">项目经历清单</h2><span class="no">PROJECT LIST</span></div>
+    <div class="region reveal"><h3>北京</h3><ul>
+      <li><span>西山云庐别墅</span><span class="r">深化 + 对接</span></li>
+      <li><span>POKE 破壳具身智能公司总部 / 展厅</span><span class="r">对接 / 参与 · 精选 07</span></li>
+    </ul></div>
+    <div class="region reveal"><h3>河北</h3><ul>
+      <li><span>沧州 · 馨明雅居四合院</span><span class="r">施工图 + 对接</span></li>
+    </ul></div>
+    <div class="region reveal"><h3>山东</h3><ul>
+      <li><span>青岛 · 香澜郡别墅</span><span class="r">主案 · 精选 01</span></li>
+      <li><span>青岛 · 海信慧园</span><span class="r">主案 · 精选 03</span></li>
+      <li><span>青岛 · 弄海园别墅</span><span class="r">方案 · 精选 02</span></li>
+      <li><span>青岛 · 欣和骏科技办公楼</span><span class="r">对接</span></li>
+      <li><span>青岛 · 双星路厂房城市更新（双星厂房改造酒店）</span><span class="r">方案 + 效果 · 精选 04</span></li>
+      <li><span>青岛 · 崂山观澜民宿</span><span class="r">对接</span></li>
+      <li><span>济南 · 保利天禧</span><span class="r">施工图 + 对接 · 精选 06</span></li>
+      <li><span>潍坊 · 胶河花园别墅</span><span class="r">对接 / 参与 · 精选 05</span></li>
+      <li><span>潍坊 · 枫香小镇别墅</span><span class="r">宣传</span></li>
+    </ul></div>
+    <div class="region reveal"><h3>河南</h3><ul>
+      <li><span>郑州 · 建业君临大院</span><span class="r">方案</span></li>
+    </ul></div>
+    <p class="note reveal">注：项目名称与角色依据原始作品集整理；原稿中个别简称存在差异（如「胶合 / 胶河」「总部 / 展厅」），本集统一采用图面标注。</p>
+    <div class="flow">
+      <article class="reveal"><div class="num">01</div><h3>方案</h3><p>问题定义与空间策略</p></article>
+      <article class="reveal"><div class="num">02</div><h3>深化</h3><p>材料、节点与光环境</p></article>
+      <article class="reveal"><div class="num">03</div><h3>施工图</h3><p>可建造的图纸深度</p></article>
+      <article class="reveal"><div class="num">04</div><h3>对接落地</h3><p>现场问题与完成度</p></article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <img class="logo reveal" src="images/053.png" width="201" height="113" alt="别玺昊标志">
+      <h2 id="contactTitle" class="reveal">真实营造</h2>
+      <p class="en reveal">Build with Integrity</p>
+      <p class="who reveal"><b>别玺昊</b>　BIE XIHAO<br>建筑改造 / 室内设计 / 庭院营造 · 人因室内环境研究</p>
+      <div class="contact-links reveal">
+        <a href="mailto:fskosen@icloud.com">fskosen@icloud.com</a>
+        <a href="tel:+8617864283499">178 6428 3499</a>
+      </div>
+      <div class="foot">
+        <span>别玺昊作品集 · 2026</span>
+        <button id="toTop" type="button">回到顶部 ↑</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看">
+  <div class="lb-top"><span id="lbCount">1 / 1</span><button class="lb-btn" id="lbClose" type="button" aria-label="关闭">×</button></div>
+  <div class="lb-stage">
+    <button class="lb-btn" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <img id="lbImg" src="images/029.webp" alt="作品图片">
+    <button class="lb-btn" id="lbNext" type="button" aria-label="下一张">›</button>
+  </div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* header + progress + hero parallax */
+  var header = document.getElementById("siteHeader");
+  var progress = document.getElementById("progress");
+  var heroImg = document.getElementById("heroArt");
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || 0;
+    header.classList.toggle("scrolled", y > 24);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    if (!reduced && heroImg && y < window.innerHeight * 1.2){
+      heroImg.style.transform = "translateY(" + Math.min(14, y * 0.022) + "px)";
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  /* mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileMenu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    menuBtn.classList.toggle("open", open);
+    mobileMenu.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+  }
+  menuBtn.addEventListener("click", function(){
+    setMenu(!mobileMenu.classList.contains("open"));
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+
+  /* reveal on scroll, staggered within groups */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var siblings = Array.prototype.filter.call(el.parentElement.children, function(c){
+          return c.classList && c.classList.contains("reveal");
+        });
+        var idx = siblings.indexOf(el);
+        el.style.transitionDelay = (Math.min(idx, 5) * 80) + "ms";
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, {threshold: 0.06, rootMargin: "0px 0px -4% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* scrollspy */
+  var spyLinks = {};
+  document.querySelectorAll("[data-spy]").forEach(function(a){ spyLinks[a.dataset.spy] = a; });
+  var spySections = ["about","works","research","list","contact"]
+    .map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if ("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        Object.keys(spyLinks).forEach(function(k){
+          spyLinks[k].classList.toggle("active", k === entry.target.id);
+        });
+      });
+    }, {rootMargin: "-38% 0px -55% 0px"});
+    spySections.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* before / after sliders */
+  document.querySelectorAll("[data-ba]").forEach(function(ba){
+    var handle = ba.querySelector(".handle");
+    var dragging = false;
+    function setPos(pct){
+      pct = Math.max(2, Math.min(98, pct));
+      ba.style.setProperty("--pos", pct + "%");
+      handle.setAttribute("aria-valuenow", Math.round(pct));
+    }
+    function posFromEvent(e){
+      var r = ba.getBoundingClientRect();
+      return ((e.clientX - r.left) / r.width) * 100;
+    }
+    ba.addEventListener("pointerdown", function(e){
+      if (e.target.closest(".ba-expand")) return;
+      dragging = true;
+      ba.setPointerCapture(e.pointerId);
+      setPos(posFromEvent(e));
+    });
+    ba.addEventListener("pointermove", function(e){
+      if (dragging) setPos(posFromEvent(e));
+    });
+    ["pointerup","pointercancel"].forEach(function(ev){
+      ba.addEventListener(ev, function(){ dragging = false; });
+    });
+    handle.addEventListener("keydown", function(e){
+      var cur = parseFloat(handle.getAttribute("aria-valuenow")) || 50;
+      if (e.key === "ArrowLeft"){ setPos(cur - 4); e.preventDefault(); }
+      if (e.key === "ArrowRight"){ setPos(cur + 4); e.preventDefault(); }
+      if (e.key === "Home"){ setPos(2); e.preventDefault(); }
+      if (e.key === "End"){ setPos(98); e.preventDefault(); }
+    });
+  });
+
+  /* lightbox */
+  var items = [];
+  var seen = {};
+  document.querySelectorAll("img[data-lightbox]").forEach(function(img){
+    var key = img.getAttribute("src") + "|" + (img.dataset.caption || "");
+    if (seen[key]) { img.dataset.lbIndex = seen[key]; return; }
+    img.dataset.lbIndex = items.length;
+    seen[key] = items.length;
+    items.push({src: img.getAttribute("src"), alt: img.alt, caption: img.dataset.caption || img.alt});
+  });
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbCount = document.getElementById("lbCount");
+  var current = 0, lastFocus = null;
+  function show(i){
+    current = (i + items.length) % items.length;
+    var it = items[current];
+    lbImg.style.opacity = "0";
+    var pre = new Image();
+    pre.onload = function(){ lbImg.src = it.src; lbImg.alt = it.alt; lbImg.style.opacity = "1"; };
+    pre.src = it.src;
+    if (pre.complete){ lbImg.src = it.src; lbImg.alt = it.alt; lbImg.style.opacity = "1"; }
+    lbCap.textContent = it.caption;
+    lbCount.textContent = (current + 1) + " / " + items.length;
+    [current - 1, current + 1].forEach(function(n){
+      var im = new Image(); im.src = items[(n + items.length) % items.length].src;
+    });
+  }
+  function openLb(i){
+    lastFocus = document.activeElement;
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    show(i);
+    document.getElementById("lbClose").focus();
+  }
+  function closeLb(){
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll(".imgbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var img = btn.querySelector("img[data-lightbox]");
+      if (img) openLb(parseInt(img.dataset.lbIndex, 10) || 0);
+    });
+  });
+  document.querySelectorAll(".ba-expand").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var img = btn.closest("[data-ba]").querySelector("img[data-lightbox]");
+      if (img) openLb(parseInt(img.dataset.lbIndex, 10) || 0);
+    });
+  });
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ show(current - 1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ show(current + 1); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  var touchX = null;
+  lb.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) show(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, {passive:true});
+
+  document.getElementById("toTop").addEventListener("click", function(){
+    window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+  });
+})();
+</script>
+</body>
+</html>
